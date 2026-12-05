@@ -8,8 +8,7 @@ first; most work on Linux too.
 |---|---|---|
 | `aws` | AWS CLI: switch profiles (with a fuzzy picker), MFA sessions, assume roles, SSO sign-in, prompt segment (Powerlevel10k or any prompt) | [helpers/aws](helpers/aws/README.md) |
 | `bitwarden` | Bitwarden / Vaultwarden CLI: find items, copy passwords, notes and TOTP codes to the clipboard (auto-cleared), generate passwords | [helpers/bitwarden](helpers/bitwarden/README.md) |
-
-More are on the way (Docker Compose).
+| `docker` | Docker + Compose: short commands (`dcup`, `dclogs`, `dpss`, `dexec`…), with confirmation on the ones that take everything down | [helpers/docker](helpers/docker/README.md) |
 
 ## Quick start (2 minutes)
 
@@ -19,7 +18,7 @@ More are on the way (Docker Compose).
    ```
 2. Add two lines to the end of `~/.zshrc`, listing the helpers you want:
    ```bash
-   ZSH_HELPERS=(bitwarden)
+   ZSH_HELPERS=(bitwarden aws docker)
    source ~/.zsh-helpers/load.zsh
    ```
 3. Open a new terminal (or run `source ~/.zshrc`), then:
@@ -30,8 +29,8 @@ More are on the way (Docker Compose).
 4. Follow the **Setup** section of each helper's README (e.g. install the
    tool it wraps).
 
-To add a helper later, add its name to `ZSH_HELPERS`, e.g.
-`ZSH_HELPERS=(bitwarden aws)`, and open a new terminal.
+To add or remove a helper later, edit the `ZSH_HELPERS` list (e.g.
+`ZSH_HELPERS=(docker)` for just one) and open a new terminal.
 
 ## Updating
 
