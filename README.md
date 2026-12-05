@@ -9,6 +9,7 @@ first; most work on Linux too.
 | `aws` | AWS CLI: switch profiles (with a fuzzy picker), MFA sessions, assume roles, SSO sign-in, prompt segment (Powerlevel10k or any prompt) | [helpers/aws](helpers/aws/README.md) |
 | `bitwarden` | Bitwarden / Vaultwarden CLI: find items, copy passwords, notes and TOTP codes to the clipboard (auto-cleared), generate passwords | [helpers/bitwarden](helpers/bitwarden/README.md) |
 | `docker` | Docker + Compose: short commands (`dcup`, `dclogs`, `dpss`, `dexec`…), with confirmation on the ones that take everything down | [helpers/docker](helpers/docker/README.md) |
+| `net` | Networking: public/local IP, DNS lookups and flush, listening ports, port reachability, TLS certificate expiry, HTTP timings, traceroute | [helpers/net](helpers/net/README.md) |
 
 ## Quick start (2 minutes)
 
