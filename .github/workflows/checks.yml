@@ -1,0 +1,42 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  zsh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install zsh
+        run: sudo apt-get update -q && sudo apt-get install -y -q zsh
+      - name: Syntax check
+        shell: zsh {0}
+        run: |
+          rc=0
+          for f in **/*.zsh; do
+            zsh -n "$f" && print "ok   $f" || { print "FAIL $f"; rc=1; }
+          done
+          exit $rc
+      - name: Smoke test (load every helper, run zh)
+        shell: zsh {0}
+        run: |
+          ZSH_HELPERS=(${(f)"$(ls helpers)"})
+          source ./load.zsh
+          zh
+          for h in $ZSH_HELPERS; do zh $h >/dev/null || exit 1; done
+          (( ${#ZH_LOADED} == ${#ZSH_HELPERS} ))
+
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

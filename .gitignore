@@ -1,0 +1,4 @@
+.DS_Store
+# Personal, never committed: put your own extra functions here if you like
+local/
+*.local.zsh
