@@ -6,9 +6,10 @@ first; most work on Linux too.
 
 | Helper | What it does | Docs |
 |---|---|---|
+| `aws` | AWS CLI: switch profiles (with a fuzzy picker), MFA sessions, assume roles, SSO sign-in, prompt segment (Powerlevel10k or any prompt) | [helpers/aws](helpers/aws/README.md) |
 | `bitwarden` | Bitwarden / Vaultwarden CLI: find items, copy passwords, notes and TOTP codes to the clipboard (auto-cleared), generate passwords | [helpers/bitwarden](helpers/bitwarden/README.md) |
 
-More are on the way (AWS CLI, Docker Compose).
+More are on the way (Docker Compose).
 
 ## Quick start (2 minutes)
 
