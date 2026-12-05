@@ -60,6 +60,8 @@ after `common.zsh`.
   secret, so it never wipes something you copied since), or pass them
   straight down a pipe.
 - Read a helper before you load it. Each is a single, commented file.
+- Found a security problem? Please report it privately: see
+  [SECURITY.md](SECURITY.md).
 
 ## Requirements
 
