@@ -61,3 +61,26 @@ Run the first two locally with:
 for f in **/*.zsh; do zsh -n "$f" || echo "FAIL $f"; done
 zsh -f -c 'ZSH_HELPERS=(${(f)"$(ls helpers)"}); source ./load.zsh; zh'
 ```
+
+## Maintainer workflow (main is protected)
+
+`main` only changes through a pull request whose checks (**zsh**,
+**secrets**) have passed; it can't be pushed to or force-pushed directly.
+Merges are squash-only and the branch is deleted automatically.
+
+```bash
+git switch main && git pull --ff-only     # start from the latest main
+git switch -c <short-topic>               # e.g. add-git-helper
+# ...edit, then run the local checks (see "Checks" above)...
+git add -A && git commit -m "<what and why>"
+git push -u origin HEAD
+gh pr create --fill                       # opens the PR from your commit message
+gh pr checks --watch                      # wait for zsh + secrets to go green
+gh pr merge --squash --delete-branch      # merge, tidy up
+git switch main && git pull --ff-only     # back to an up-to-date main
+```
+
+**Dependabot pull requests** (weekly, for the GitHub Actions used in
+`.github/workflows/`): read the linked release notes, check the checks are
+green, then `gh pr merge <number> --squash`. If a new major version changes
+how an action is configured, update the workflow in the same PR first.
